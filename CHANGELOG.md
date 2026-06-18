@@ -30,4 +30,4 @@ Initial desktop version — a local-first Windows app for **Azubis**.
 - C# / .NET 9 (WPF, XAML), MVVM.
 - SQLite via Entity Framework Core; local-first storage in `%AppData%/Taskflow`.
 
-[0.1.0]: https://github.com/mojotreize/Taskflow/releases/tag/v0.1.0
+[0.1.0]: https://github.com/MojoTreize/TaskPilot/releases/tag/v0.1.0

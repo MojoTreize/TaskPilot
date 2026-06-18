@@ -114,8 +114,8 @@ See [screenshots/README.md](screenshots/README.md) for the recommended file name
 
 ### Get the code
 ```powershell
-git clone https://github.com/mojotreize/Taskflow.git
-cd Taskflow
+git clone https://github.com/MojoTreize/TaskPilot.git
+cd TaskPilot
 ```
 
 ---
