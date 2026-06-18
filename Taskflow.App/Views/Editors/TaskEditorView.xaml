@@ -1,0 +1,36 @@
+<UserControl x:Class="Taskflow.App.Views.Editors.TaskEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="480">
+    <StackPanel>
+        <TextBlock Text="Titel *" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Text="Beschreibung" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                 AcceptsReturn="True" TextWrapping="Wrap" Height="90" VerticalScrollBarVisibility="Auto" />
+
+        <TextBlock Text="Kategorie" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding Category, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Text="Priorität" Style="{StaticResource FieldLabel}" />
+        <ComboBox ItemsSource="{Binding Priorities}" SelectedValuePath="Value"
+                  SelectedValue="{Binding Priority}" />
+
+        <TextBlock Text="Status" Style="{StaticResource FieldLabel}" />
+        <ComboBox ItemsSource="{Binding Statuses}" SelectedValuePath="Value"
+                  SelectedValue="{Binding Status}" />
+
+        <TextBlock Text="Quelle" Style="{StaticResource FieldLabel}" />
+        <ComboBox ItemsSource="{Binding Sources}" SelectedValuePath="Value"
+                  SelectedValue="{Binding Source}" />
+
+        <TextBlock Text="Geschätzte Dauer (Minuten)" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding EstimatedMinutes, UpdateSourceTrigger=PropertyChanged, TargetNullValue=''}" />
+
+        <TextBlock Text="Fällig am" Style="{StaticResource FieldLabel}" />
+        <DatePicker SelectedDate="{Binding DueDate}" />
+    </StackPanel>
+</UserControl>

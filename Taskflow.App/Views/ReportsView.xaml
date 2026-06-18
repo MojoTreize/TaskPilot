@@ -1,0 +1,102 @@
+<UserControl x:Class="Taskflow.App.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignHeight="600" d:DesignWidth="900">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Berichtshefte" Style="{StaticResource PageTitle}" />
+
+        <StackPanel Grid.Row="1" Margin="0,8,0,12">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="+ Neues Berichtsheft" Command="{Binding AddCommand}" Style="{StaticResource PrimaryButton}" />
+                <Button Content="Bearbeiten" Command="{Binding EditCommand}" Style="{StaticResource SecondaryButton}" />
+                <Button Content="Löschen" Command="{Binding DeleteCommand}" Style="{StaticResource DangerButton}" />
+                <TextBox Width="110" Margin="16,0,8,0" VerticalAlignment="Center"
+                         Text="{Binding SearchWeek, UpdateSourceTrigger=PropertyChanged}" ToolTip="Nach KW suchen" />
+                <ComboBox Width="150" VerticalAlignment="Center"
+                          ItemsSource="{Binding StatusFilters}" SelectedItem="{Binding StatusFilter}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Content="🔍 Fehlende Wochen anzeigen" Command="{Binding ShowMissingWeeksCommand}" Style="{StaticResource SecondaryButton}" />
+                <Button Content="⚙ Aus Aufgaben generieren" Command="{Binding GenerateFromTasksCommand}" Style="{StaticResource SecondaryButton}" />
+                <Button Content="📓 Aus Notebook generieren" Command="{Binding GenerateFromNotebookCommand}" Style="{StaticResource SecondaryButton}" />
+                <ComboBox Width="170" Margin="16,0,8,0" VerticalAlignment="Center"
+                          ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedTemplate}" />
+                <Button Content="Vorlage anwenden" Command="{Binding ApplyTemplateCommand}" Style="{StaticResource SecondaryButton}" />
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="380" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <DataGrid Grid.Column="0" Margin="0,0,12,0"
+                      ItemsSource="{Binding Reports}" SelectedItem="{Binding Selected}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="KW" Binding="{Binding Label}" Width="*" />
+                    <DataGridTextColumn Header="Von" Binding="{Binding FromDate, StringFormat=dd.MM.yyyy}" Width="*" />
+                    <DataGridTextColumn Header="Status"
+                                        Binding="{Binding Status, Converter={StaticResource EnumDescriptionConverter}}" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Border Grid.Column="1" Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Missing weeks -->
+                    <Border Grid.Row="0" Background="{DynamicResource AppBackgroundBrush}" CornerRadius="8"
+                            Padding="10" Margin="0,0,0,12"
+                            Visibility="{Binding MissingWeeks.Count, Converter={StaticResource ZeroToVisibilityConverter}, ConverterParameter=Invert}">
+                        <StackPanel>
+                            <TextBlock Text="Fehlende Berichtshefte (klicken zum Erstellen)" Style="{StaticResource SubtleText}" Margin="0,0,0,6" />
+                            <ItemsControl ItemsSource="{Binding MissingWeeks}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding Label}" Margin="0,0,6,6"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Command="{Binding DataContext.CreateFromMissingCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                CommandParameter="{Binding}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Grid.Row="1" Text="Generierter Berichtsheft-Text"
+                               Style="{StaticResource SectionTitle}" />
+
+                    <TextBox Grid.Row="2" Text="{Binding GeneratedText, Mode=OneWay}" IsReadOnly="True"
+                             TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                             Background="{DynamicResource InputBackgroundBrush}" />
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Content="📋 Text kopieren" Command="{Binding CopyTextCommand}"
+                                Style="{StaticResource PrimaryButton}" />
+                        <Button Content="💾 Als TXT exportieren" Command="{Binding ExportTxtCommand}"
+                                Style="{StaticResource SecondaryButton}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

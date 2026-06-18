@@ -1,0 +1,138 @@
+<UserControl x:Class="Taskflow.App.Views.GradesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignHeight="600" d:DesignWidth="900">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Noten" Style="{StaticResource PageTitle}" />
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,12">
+            <Button Content="+ Neue Note" Command="{Binding AddCommand}" Style="{StaticResource PrimaryButton}" />
+            <Button Content="Bearbeiten" Command="{Binding EditCommand}" Style="{StaticResource SecondaryButton}" />
+            <Button Content="Löschen" Command="{Binding DeleteCommand}" Style="{StaticResource DangerButton}" />
+        </StackPanel>
+
+        <!-- Alert -->
+        <Border Grid.Row="2" Background="{DynamicResource DangerBrush}" CornerRadius="8" Padding="14,10"
+                Margin="0,0,0,12" Visibility="{Binding HasAlert, Converter={StaticResource BoolToVisibilityConverter}}">
+            <TextBlock Text="{Binding AlertText}" Foreground="White" FontWeight="SemiBold" TextWrapping="Wrap" />
+        </Border>
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="320" />
+            </Grid.ColumnDefinitions>
+
+            <DataGrid Grid.Column="0" Margin="0,0,12,0"
+                      ItemsSource="{Binding Grades}" SelectedItem="{Binding Selected}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Fach" Binding="{Binding Subject}" Width="*" />
+                    <DataGridTextColumn Header="Note" Binding="{Binding Grade, StringFormat=0.0}" Width="Auto" />
+                    <DataGridTextColumn Header="Gewicht" Binding="{Binding Weight, StringFormat=0.0}" Width="Auto" />
+                    <DataGridTextColumn Header="Art"
+                                        Binding="{Binding Type, Converter={StaticResource EnumDescriptionConverter}}" Width="*" />
+                    <DataGridTextColumn Header="Datum" Binding="{Binding Date, StringFormat=dd.MM.yyyy}" Width="*" />
+                    <DataGridTextColumn Header="Beschreibung" Binding="{Binding Description}" Width="2*" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <StackPanel Grid.Column="1">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Gesamtdurchschnitt" Style="{StaticResource SubtleText}" />
+                        <TextBlock Text="{Binding OverallAverageText}" FontSize="34" FontWeight="Bold"
+                                   Foreground="{DynamicResource PrimaryBrush}" />
+                        <TextBlock Text="gewichtet (1,0 = sehr gut)" Style="{StaticResource SubtleText}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Durchschnitt je Fach" Style="{StaticResource SectionTitle}" />
+                        <ItemsControl ItemsSource="{Binding SubjectAverages}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Subject}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding AverageText}" FontWeight="SemiBold" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Beste Fächer" Style="{StaticResource SectionTitle}" />
+                        <ItemsControl ItemsSource="{Binding BestSubjects}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Subject}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding AverageText}"
+                                                   Foreground="{DynamicResource SuccessBrush}" FontWeight="SemiBold" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Schwächste Fächer" Style="{StaticResource SectionTitle}" />
+                        <ItemsControl ItemsSource="{Binding WeakSubjects}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Subject}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding AverageText}"
+                                                   Foreground="{DynamicResource DangerBrush}" FontWeight="SemiBold" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="Keine Fächer unter 4,0 – gut gemacht!" Style="{StaticResource SubtleText}"
+                                   Visibility="{Binding WeakSubjects.Count, Converter={StaticResource ZeroToVisibilityConverter}}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Welche Note brauche ich?" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="Fach" Style="{StaticResource SubtleText}" Margin="0,4,0,0" />
+                        <ComboBox ItemsSource="{Binding SimulationSubjects}" SelectedItem="{Binding SimulationSubject}" />
+                        <TextBlock Text="Zielschnitt" Style="{StaticResource SubtleText}" Margin="0,8,0,0" />
+                        <TextBox Text="{Binding SimulationTarget, UpdateSourceTrigger=PropertyChanged, StringFormat=0.0}" />
+                        <Button Content="Berechnen" Command="{Binding SimulateCommand}"
+                                Style="{StaticResource PrimaryButton}" Margin="0,10,0,0" HorizontalAlignment="Left" />
+                        <TextBlock Text="{Binding SimulationResult}" TextWrapping="Wrap" Margin="0,10,0,0"
+                                   Foreground="{DynamicResource TextBrush}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

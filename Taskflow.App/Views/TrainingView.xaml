@@ -1,0 +1,108 @@
+<UserControl x:Class="Taskflow.App.Views.TrainingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignHeight="600" d:DesignWidth="900">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Ausbildung" Style="{StaticResource PageTitle}" Margin="0,0,0,12" />
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="640" HorizontalAlignment="Left">
+                <!-- Progress -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Ausbildungsfortschritt" Style="{StaticResource SectionTitle}" />
+                        <ProgressBar Height="14" Minimum="0" Maximum="100"
+                                     Value="{Binding TrainingProgressPercent, Mode=OneWay}"
+                                     Foreground="{DynamicResource PrimaryBrush}" Margin="0,4,0,6" />
+                        <TextBlock Text="{Binding ProgressSummaryText}" Style="{StaticResource SubtleText}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Anzeigename" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding DisplayName, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="Betrieb" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding CompanyName, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="Berufsschule" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding SchoolName, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="Klasse" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding ClassName, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="Ausbilder/in" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding InstructorName, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="HR-Kontakt" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding HrContact, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="Arbeitstage" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding WorkDays, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="Berufsschultage" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding SchoolDays, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="Hauptfächer" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding MainSubjects, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Dates and vacation -->
+                <Border Style="{StaticResource Card}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Ausbildungsbeginn" Style="{StaticResource FieldLabel}" />
+                            <DatePicker SelectedDate="{Binding StartDate}" />
+                            <TextBlock Text="Ausbildungsende" Style="{StaticResource FieldLabel}" />
+                            <DatePicker SelectedDate="{Binding EndDate}" />
+                            <TextBlock Text="Ende der Probezeit" Style="{StaticResource FieldLabel}" />
+                            <DatePicker SelectedDate="{Binding ProbezeitEndDate}" />
+                            <TextBlock Text="Berufsschultage (Wochentage)" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding BerufsschuleDays, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Urlaubstage gesamt" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding VacationDaysTotal, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="Urlaubstage genommen" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding VacationDaysUsed, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Text="Resturlaub" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="{Binding VacationDaysRemaining}" FontSize="22" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryBrush}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Persönliche Ziele" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding PersonalGoals, UpdateSourceTrigger=PropertyChanged}"
+                                 AcceptsReturn="True" TextWrapping="Wrap" Height="100"
+                                 VerticalScrollBarVisibility="Auto" />
+                        <TextBlock Text="Wichtige Links" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding ImportantLinks, UpdateSourceTrigger=PropertyChanged}"
+                                 AcceptsReturn="True" TextWrapping="Wrap" Height="80"
+                                 VerticalScrollBarVisibility="Auto" />
+                    </StackPanel>
+                </Border>
+
+                <Button Content="Speichern" Command="{Binding SaveCommand}"
+                        Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

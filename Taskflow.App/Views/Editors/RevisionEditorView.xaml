@@ -1,0 +1,33 @@
+<UserControl x:Class="Taskflow.App.Views.Editors.RevisionEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="480">
+    <StackPanel>
+        <TextBlock Text="Fach *" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding Subject, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Text="Thema *" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding Topic, UpdateSourceTrigger=PropertyChanged}" />
+
+        <TextBlock Text="Beschreibung" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
+                 AcceptsReturn="True" TextWrapping="Wrap" Height="90" VerticalScrollBarVisibility="Auto" />
+
+        <TextBlock Text="Schwierigkeit" Style="{StaticResource FieldLabel}" />
+        <ComboBox ItemsSource="{Binding Difficulties}" SelectedValuePath="Value" SelectedValue="{Binding Difficulty}" />
+
+        <TextBlock Text="Status" Style="{StaticResource FieldLabel}" />
+        <ComboBox ItemsSource="{Binding Statuses}" SelectedValuePath="Value" SelectedValue="{Binding Status}" />
+
+        <TextBlock Text="Sicherheit (1 = unsicher … 5 = sehr sicher)" Style="{StaticResource FieldLabel}" />
+        <ComboBox ItemsSource="{Binding ConfidenceLevels}" SelectedItem="{Binding ConfidenceLevel}" />
+
+        <TextBlock Text="Geplant am" Style="{StaticResource FieldLabel}" />
+        <DatePicker SelectedDate="{Binding PlannedDate}" />
+
+        <TextBlock Text="Prüfungsdatum" Style="{StaticResource FieldLabel}" />
+        <DatePicker SelectedDate="{Binding ExamDate}" />
+    </StackPanel>
+</UserControl>

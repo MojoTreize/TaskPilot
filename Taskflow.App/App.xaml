@@ -1,0 +1,19 @@
+﻿<Application x:Class="Taskflow.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Taskflow.App"
+             xmlns:conv="clr-namespace:Taskflow.App.Helpers.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/LightTheme.xaml" />
+                <ResourceDictionary Source="Resources/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <conv:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
+            <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <conv:NullToVisibilityConverter x:Key="NullToVisibilityConverter" />
+            <conv:ZeroToVisibilityConverter x:Key="ZeroToVisibilityConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,74 @@
+<UserControl x:Class="Taskflow.App.Views.Editors.ReportEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="480">
+    <StackPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Kalenderwoche *" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding CalendarWeek, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Jahr *" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Year, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+        </Grid>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Von" Style="{StaticResource FieldLabel}" />
+                <DatePicker SelectedDate="{Binding FromDate}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Bis" Style="{StaticResource FieldLabel}" />
+                <DatePicker SelectedDate="{Binding ToDate}" />
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Themen im Betrieb" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding CompanyTopics, UpdateSourceTrigger=PropertyChanged}"
+                 AcceptsReturn="True" TextWrapping="Wrap" Height="60" VerticalScrollBarVisibility="Auto" />
+
+        <TextBlock Text="Themen in der Berufsschule" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding SchoolTopics, UpdateSourceTrigger=PropertyChanged}"
+                 AcceptsReturn="True" TextWrapping="Wrap" Height="60" VerticalScrollBarVisibility="Auto" />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Tätigkeiten" Style="{StaticResource FieldLabel}" />
+            <Button Grid.Column="1" Content="Aus erledigten Aufgaben füllen"
+                    Command="{Binding FillActivitiesCommand}"
+                    Style="{StaticResource SecondaryButton}" Padding="8,3" FontSize="11"
+                    VerticalAlignment="Bottom" Margin="0,0,0,3"
+                    Visibility="{Binding HasTaskSuggestions, Converter={StaticResource BoolToVisibilityConverter}}" />
+        </Grid>
+        <TextBox Text="{Binding Activities, UpdateSourceTrigger=PropertyChanged}"
+                 AcceptsReturn="True" TextWrapping="Wrap" Height="60" VerticalScrollBarVisibility="Auto" />
+
+        <TextBlock Text="Gelerntes" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding Learned, UpdateSourceTrigger=PropertyChanged}"
+                 AcceptsReturn="True" TextWrapping="Wrap" Height="60" VerticalScrollBarVisibility="Auto" />
+
+        <TextBlock Text="Herausforderungen / Probleme" Style="{StaticResource FieldLabel}" />
+        <TextBox Text="{Binding Problems, UpdateSourceTrigger=PropertyChanged}"
+                 AcceptsReturn="True" TextWrapping="Wrap" Height="60" VerticalScrollBarVisibility="Auto" />
+
+        <TextBlock Text="Status" Style="{StaticResource FieldLabel}" />
+        <ComboBox ItemsSource="{Binding Statuses}" SelectedValuePath="Value" SelectedValue="{Binding Status}" />
+    </StackPanel>
+</UserControl>
